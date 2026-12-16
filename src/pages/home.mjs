@@ -297,3 +297,6 @@ export function renderHome(lang) {
 
   return layout({ id: 'home', lang, title: t.title, description: t.description, body, scripts: ['assets/js/hero.js'] });
 }
+
+// Para las miniaturas (scripts/make_og.mjs)
+export { T as HOME_TEXT, sigRouter, sigGym, sigHbase };

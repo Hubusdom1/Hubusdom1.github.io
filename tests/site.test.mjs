@@ -112,3 +112,14 @@ test('la versión con index.html explícito (vista previa) también resuelve los
     }
   }
 });
+
+test('con SITE_URL, cada página declara una miniatura que existe', () => {
+  const site = buildSite({ SITE_URL: 'https://hubusdom1.github.io/' });
+  for (const page of htmlFiles(site).filter((f) => f !== '404.html')) {
+    const html = read(join(site, page));
+    const og = html.match(/<meta property="og:image" content="https:\/\/hubusdom1\.github\.io\/([^"]+)">/)?.[1];
+    assert.ok(og, `${page}: falta og:image`);
+    assert.ok(existsSync(join(site, og)), `${page}: no existe ${og}`);
+    assert.match(html, /<meta name="twitter:card" content="summary_large_image">/);
+  }
+});

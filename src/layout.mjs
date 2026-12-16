@@ -44,6 +44,14 @@ export function layout({ id, lang, title, description, body, scripts = [], curre
     .join('');
   const canonical = abs(path) ? `<link rel="canonical" href="${abs(path)}">` : '';
   const ogUrl = abs(path) ? `<meta property="og:url" content="${abs(path)}">` : '';
+  // Miniatura generada con scripts/make_og.mjs (las redes necesitan una URL absoluta)
+  const ogImage = SITE_URL
+    ? `<meta property="og:image" content="${SITE_URL}assets/og/${id}-${lang}.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="627">
+<meta property="og:image:alt" content="${esc(title)}">
+<meta name="twitter:card" content="summary_large_image">`
+    : '';
   const root = rel(path, '');
   const scriptTags = scripts.map((s) => `<script defer src="${rel(path, s)}"></script>`).join('');
 
@@ -61,6 +69,7 @@ ${canonical}${alternates}
 <meta property="og:description" content="${esc(description)}">
 <meta property="og:locale" content="${lang === 'es' ? 'es_ES' : 'en_GB'}">
 ${ogUrl}
+${ogImage}
 <meta name="theme-color" content="#fafaf7">
 <link rel="icon" href="${FAVICON}">
 <link rel="preload" href="${rel(path, 'assets/fonts/big-shoulders-display-latin-800-normal.woff2')}" as="font" type="font/woff2" crossorigin>

@@ -11,7 +11,8 @@
     "test": "node --test \"tests/*.test.mjs\"",
     "check": "npm run build && npm test && npm run test:e2e",
     "serve": "python3 -m http.server 8080 --directory dist",
-    "test:e2e": "node scripts/e2e.mjs"
+    "test:e2e": "node scripts/e2e.mjs",
+    "og": "node scripts/make_og.mjs"
   },
   "engines": {
     "node": ">=20"
